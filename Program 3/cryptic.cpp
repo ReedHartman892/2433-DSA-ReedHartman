@@ -99,7 +99,7 @@ int main() {
         {
             cout << "shift amount = " << shift_amt;
         }
-
+        
         // STEP 4: convert sentence back to plaintext
         string plain_text = decrypt(sentence, shift_amt);
 
