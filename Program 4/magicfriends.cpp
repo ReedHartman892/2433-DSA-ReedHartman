@@ -19,19 +19,7 @@ void findIntroductions(ofstream& output, string* names, int** graph, int N);
 int main()
 {
     ifstream input("Friends.dat");
-    ofstream output("FriendsOut.dat");
-
-    if (!input)
-    {
-        cout << "Error opening Friends.dat!" << endl;
-        return 1;
-    }
-
-    if (!output)
-    {
-        cout << "Error creating FriendsOut.dat!" << endl;
-        return 1;
-    }
+    ofstream output("output.txt");
 
     // Output your name
     output << "Name: YOUR NAME HERE" << endl;
@@ -39,8 +27,7 @@ int main()
     output << "Acquaintance Graphs" << endl;
     output << "========================================" << endl;
 
-    int numSets;
-
+    int numSets; // number of sets
     input >> numSets;
 
     for (int set = 1; set <= numSets; set++)
@@ -50,6 +37,7 @@ int main()
         input >> N;
 
         // Dynamically allocate names array
+        // side-note: pointers are weird I learned them in OOP and had to refresh them for this
         string* names = new string[N];
 
         // Read friend names

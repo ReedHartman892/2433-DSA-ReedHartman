@@ -1,0 +1,50 @@
+Name: YOUR NAME HERE
+CMPS 2433 - Program 4
+Acquaintance Graphs
+========================================
+
+DATA SET 1
+========================================
+
+Acquaintance Graph:
+               Richard      Tina  Michelle   Ranette
+     Richard         1         0         1         1
+        Tina         0         1         0         1
+    Michelle         1         0         1         0
+     Ranette         1         1         0         1
+
+Introductions Needed:
+Richard should meet Tina
+Tina should meet Michelle
+Michelle should meet Ranette
+========================================
+
+DATA SET 2
+========================================
+
+Acquaintance Graph:
+                 Diane      Shay    Debbie      Mary       Gus
+       Diane         1         1         1         0         1
+        Shay         1         1         0         1         0
+      Debbie         1         0         1         0         1
+        Mary         0         1         0         1         1
+         Gus         1         0         1         1         1
+
+Introductions Needed:
+Diane should meet Mary
+Shay should meet Debbie
+Shay should meet Gus
+Debbie should meet Mary
+========================================
+
+DATA SET 3
+========================================
+
+Acquaintance Graph:
+              Victoria     Ramon
+    Victoria         1         0
+       Ramon         0         1
+
+Introductions Needed:
+Victoria should meet Ramon
+========================================
