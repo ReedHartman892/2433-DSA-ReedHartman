@@ -65,7 +65,7 @@ int main() {
     // title output to outfile
     outfile << "Reed Hartman" << endl;
     outfile << "Program 3 Decryption" << endl << endl;
-
+    
     // getline-loop to read for all test cases.
     while(getline(infile, sentence, ENDCASE)) // read line in infile, output to sentence, delim is ENDCASE: '#'
     {

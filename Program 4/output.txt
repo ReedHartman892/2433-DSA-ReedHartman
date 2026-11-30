@@ -1,4 +1,7 @@
-Name: YOUR NAME HERE
+infile file: Friends.dat
+outfile file: output.txt
+
+REED HARTMAN
 CMPS 2433 - Program 4
 Acquaintance Graphs
 ========================================

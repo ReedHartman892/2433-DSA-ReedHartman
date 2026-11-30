@@ -3,38 +3,58 @@
 // Catherine Stringfellow
 // Program 4 Assignment
 
-
 #include <iostream>
 #include <fstream>
 #include <iomanip>
 #include <string>
 using namespace std;
 
-#define DEBUG true
+#define DEBUG false
 
 // Function prototypes
-void printGraph(ofstream& output, string* names, int** graph, int N);
-void findIntroductions(ofstream& output, string* names, int** graph, int N);
+void printGraph(ofstream& outfile, string* names, int** graph, int N);
+/* Purpose: prints the graph out into the outfile
+   Receives: outfile address, dynamic allocation pointers for the graph in question.
+   Returns: no return value
+*/
+
+void findIntroductions(ofstream& outfile, string* names, int** graph, int N);
+/* Purpose: finds introductions between friends in the aquantice graph.
+   Receives: outfile address, dynamic allocation pointers for the graph in question.
+   Returns: no return value
+*/
+
+void openFiles(ifstream& infile, ofstream& outfile);
+/* Purpose: prompts which input/output files the program uses, doesn't close them.
+   Recieves: infile, infile file at direct address; outfile, outfile file at direct address.
+   Returns: no return value
+*/
+
+void closeFiles(ifstream& infile, ofstream& outfile);
+/* Purpose: closes input/output files. it closes files. the snoot drooped.
+   Recieves: infile, infile file at direct address; outfile, outfile file at direct address.
+   Returns: no return value
+*/
 
 int main()
 {
-    ifstream input("Friends.dat");
-    ofstream output("output.txt");
+    ifstream infile;
+    ofstream outfile;
+    openFiles(infile, outfile); // open files
 
-    // Output your name
-    output << "Name: YOUR NAME HERE" << endl;
-    output << "CMPS 2433 - Program 4" << endl;
-    output << "Acquaintance Graphs" << endl;
-    output << "========================================" << endl;
+    // outfile your name
+    outfile << "REED HARTMAN" << endl;
+    outfile << "CMPS 2433 - Program 4" << endl;
+    outfile << "Acquaintance Graphs" << endl;
+    outfile << "========================================" << endl;
 
     int numSets; // number of sets
-    input >> numSets;
+    infile >> numSets; // reads the first line, which contains how many test cases are in the file.
 
     for (int set = 1; set <= numSets; set++)
     {
         int N;
-
-        input >> N;
+        infile >> N;
 
         // Dynamically allocate names array
         // side-note: pointers are weird I learned them in OOP and had to refresh them for this
@@ -43,7 +63,7 @@ int main()
         // Read friend names
         for (int i = 0; i < N; i++)
         {
-            input >> names[i];
+            infile >> names[i];
         }
 
         // Dynamically allocate 2D adjacency matrix
@@ -54,31 +74,30 @@ int main()
         }
 
         // Read acquaintance graph
-        for (int i = 0; i < N; i++)
-        {
+        for (int i = 0; i < N; i++){
             for (int j = 0; j < N; j++){
-                input >> graph[i][j];
+                infile >> graph[i][j];
             }
         }
 
         // Print dataset heading
-        output << endl;
-        output << "DATA SET " << set << endl;
-        output << "========================================" << endl;
+        outfile << endl;
+        outfile << "DATA SET " << set << endl;
+        outfile << "========================================" << endl;
 
         // Display acquaintance graph
-        output << endl;
-        output << "Acquaintance Graph:" << endl;
+        outfile << endl;
+        outfile << "Acquaintance Graph:" << endl;
 
-        printGraph(output, names, graph, N);
+        printGraph(outfile, names, graph, N);
 
         // Find pairs that need introductions
-        output << endl;
-        output << "Introductions Needed:" << endl;
+        outfile << endl;
+        outfile << "Introductions Needed:" << endl;
 
-        findIntroductions(output, names, graph, N);
+        findIntroductions(outfile, names, graph, N);
 
-        output << "========================================" << endl;
+        outfile << "========================================" << endl; // page separation
 
         // Free dynamically allocated matrix memory
         for (int i = 0; i < N; i++)
@@ -92,46 +111,44 @@ int main()
         delete[] names;
     }
 
-    input.close();
-    output.close();
+    closeFiles(infile, outfile);
 
-    cout << "Program completed successfully." << endl;
-    cout << "Results saved to FriendsOut.dat." << endl;
+    cout << "Results saved to the output file" << endl;
 
     return 0;
 }
 
 
 // Prints the acquaintance graph
-void printGraph(ofstream& output, string* names, int** graph, int N)
+void printGraph(ofstream& outfile, string* names, int** graph, int N)
 {
     // Print column headings
-    output << setw(12) << " ";
+    outfile << setw(12) << " ";
 
     for (int i = 0; i < N; i++)
     {
-        output << setw(10) << names[i];
+        outfile << setw(10) << names[i];
     }
 
-    output << endl;
+    outfile << endl;
 
     // Print matrix rows
     for (int i = 0; i < N; i++)
     {
-        output << setw(12) << names[i];
+        outfile << setw(12) << names[i];
 
         for (int j = 0; j < N; j++)
         {
-            output << setw(10) << graph[i][j];
+            outfile << setw(10) << graph[i][j];
         }
 
-        output << endl;
+        outfile << endl;
     }
 }
 
 
 // Finds all pairs of friends who do not know each other
-void findIntroductions(ofstream& output, string* names, int** graph, int N)
+void findIntroductions(ofstream& outfile, string* names, int** graph, int N)
 {
     bool found = false;
 
@@ -144,7 +161,7 @@ void findIntroductions(ofstream& output, string* names, int** graph, int N)
             // A zero means these two friends do not know each other
             if (graph[i][j] == 0)
             {
-                output << names[i] << " should meet "
+                outfile << names[i] << " should meet "
                        << names[j] << endl;
 
                 found = true;
@@ -154,6 +171,34 @@ void findIntroductions(ofstream& output, string* names, int** graph, int N)
 
     if (!found)
     {
-        output << "No introductions needed." << endl;
+        outfile << "No introductions needed." << endl;
     }
+}
+
+// opens main input files
+void openFiles (ifstream& infile, ofstream& outfile) // provided by instructor
+{
+    char inFileName[40];
+    char outFileName[40];
+    
+    cout << "Enter the input file name: ";
+    cin >> inFileName;
+    infile.open(inFileName); // open infile file
+
+    cout << "Enter the output file name: ";
+    cin >> outFileName;
+    outfile.open(outFileName); // open outfile file
+
+    outfile << "infile file: " << inFileName << endl;
+    outfile << "outfile file: " << outFileName << endl;
+    outfile << endl;
+}
+
+// closes main program files
+void closeFiles (ifstream& infile, ofstream& outfile)
+{
+    infile.close();
+    outfile.close();
+    cout << "files closed\n";
+    outfile << "files closed\n";
 }
