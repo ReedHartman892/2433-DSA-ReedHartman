@@ -1,0 +1,51 @@
+infile file: Friends2.dat
+outfile file: output2.txt
+
+REED HARTMAN
+CMPS 2433 - Program 4
+Acquaintance Graphs
+========================================
+
+DATA SET 1
+========================================
+
+Acquaintance Graph:
+                  Seth   Tristan      Emma
+        Seth         1         1         1
+     Tristan         1         1         0
+        Emma         1         0         1
+
+Introductions Needed:
+Tristan should meet Emma
+========================================
+
+DATA SET 2
+========================================
+
+Acquaintance Graph:
+                     I      Cant     Think        Of     Names
+           I         1         0         1         0         1
+        Cant         0         1         0         1         0
+       Think         1         0         1         0         1
+          Of         0         1         0         1         1
+       Names         1         0         1         1         1
+
+Introductions Needed:
+I should meet Cant
+I should meet Of
+Cant should meet Think
+Cant should meet Names
+Think should meet Of
+========================================
+
+DATA SET 3
+========================================
+
+Acquaintance Graph:
+                  Reed   Richard
+        Reed         1         1
+     Richard         1         1
+
+Introductions Needed:
+No introductions needed.
+========================================
